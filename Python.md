@@ -314,7 +314,7 @@ class MySearchEnginePipeline(pipeline.Pipeline):
     yield Sum(*results) # Barrier waits
 ```
 
-This simple code has the effect of starting [taskqueue tasks](http://code.google.com/appengine/docs/python/taskqueue/overview.html) for each url in _urls_. These tasks will tend to execute in parallel and App Engine will start allocating additional [instances](http://code.google.com/appengine/docs/adminconsole/instances.html) of the app in order to accomodate the size of the job. You can define the rate and manner that these tasks execute [in your queue configuration](http://code.google.com/appengine/docs/python/config/queue.html). If you want to use a queue other than default, then call the pipeline _start_ method with the queue_name argument like so:
+This simple code has the effect of starting [taskqueue tasks](https://cloud.google.com/appengine/docs/python/taskqueue/) for each url in _urls_. These tasks will tend to execute in parallel and App Engine will start allocating additional [instances](https://cloud.google.com/appengine/docs/adminconsole/instances) of the app in order to accomodate the size of the job. You can define the rate and manner that these tasks execute [in your queue configuration](https://cloud.google.com/appengine/docs/python/config/queue). If you want to use a queue other than default, then call the pipeline _start_ method with the queue_name argument like so:
 
 ```python
 stage = MySearchEnginePipeline(15)
