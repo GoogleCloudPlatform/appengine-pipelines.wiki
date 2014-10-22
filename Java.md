@@ -1,4 +1,4 @@
-#Getting started with the Google App Engine Pipeline Framework (Java)
+#Getting started with the Google App Engine Pipeline Framework in Java
 
 <wiki:toc max_depth="2" />
 
@@ -132,7 +132,7 @@ The method `immediate()` being invoked above is simply syntactic sugar. `immedia
 ##Job Graphs
 The framework allows a user to express arrangements of multiple jobs in which the output of one job becomes an input of one or more jobs. These arrangements can best be described as a type of directed graph in which a directed edge from job A to one of the input slots in job B indicates that the output of A should be directed to the input slot of B. For example, suppose we wanted to use `DiffJob` and `MultJob` to build a job which takes three integers inputs, `x, y, z`, and performs the following calculation `[ (x - y) * (x - z) ] - 2`. That calculation may be expressed as the following job graph. (Graph reads from right to left.)
 
-<a href="http://appengine-pipeline.googlecode.com/svn/images/jobgraph1.png"><img border="0" src="http://appengine-pipeline.googlecode.com/svn/images/jobgraph1.png" width="600"/></a>
+![](https://appengine-pipeline.googlecode.com/svn/images/jobgraph1.png)
 
 ##Generator Jobs
 In the Pipeline framework the way in which a developer describes a job graph is by writing a parent job that generates it as part of the parent job's `run()` method. Below is a generator job called `ComplexJob` that generates the graph above.
@@ -153,7 +153,7 @@ class ComplexJob extends Job3<Integer, Integer, Integer, Integer> {
 ```
 The following diagram illustrates the Pipeline that includes `ComplexJob` and the child graph it generates.
 
-<a href="http://appengine-pipeline.googlecode.com/svn/images/complexjob.png"><img border="0" src="http://appengine-pipeline.googlecode.com/svn/images/complexjob.png" width="650"/></a>
+![](https://appengine-pipeline.googlecode.com/svn/images/complexjob.png)
 
 The diagram indicates that when `ComplexJob` runs, it generates a child graph and provides immediate input to some of the input slots of some of the jobs. The `return` statement in `ComplexJob's` `run` method specifies that the final output for `ComplexJob` is `u`, the final output from the instance of `DiffJob` shown on the left side of the diagram. 
 
@@ -270,9 +270,7 @@ class PromptJob extends Job2<Integer, Integer, String> {
   }
 }
 ```
-
-<a href="http://appengine-pipeline.googlecode.com/svn/images/externalagentjob.png"><img border="0" src="http://appengine-pipeline.googlecode.com/svn/images/externalagentjob.png" width="700"/></a>
-
+![](https://appengine-pipeline.googlecode.com/svn/images/externalagentjob.png)
 ##Serialization
 Both jobs and job arguments are persisted to the App Engine datastore using Java serialization. This means that values can be any serializable Java data type. 
 
@@ -321,7 +319,7 @@ There are several ways users may test code they have written that uses the Java 
 
 Firstly, like all App Engine code, user's may run their code in the local development app server.
 
-But this is not convenient for writing automated unit tests. For that reason App Engine provides a [http://code.google.com/appengine/docs/java/tools/localunittesting.html local testing framework.] Since the Pipeline framework is built on top of the App Engine Task Queue, in order to get Pipeline to work in the local testing environment it is necessary to register a
-[http://code.google.com/appengine/docs/java/tools/localunittesting/javadoc/com/google/appengine/api/taskqueue/dev/LocalTaskQueueCallback.html LocalTaskQueueCallback] that handles Pipeline tasks. The framework provides `com.google.appengine.tools.pipeline.TestingTaskQueueCallback' with our test code for this purpose.
+But this is not convenient for writing automated unit tests. For that reason App Engine provides a [local testing framework.](http://code.google.com/appengine/docs/java/tools/localunittesting.html) Since the Pipeline framework is built on top of the App Engine Task Queue, in order to get Pipeline to work in the local testing environment it is necessary to register a
+[LocalTaskQueueCallback](http://code.google.com/appengine/docs/java/tools/localunittesting/javadoc/com/google/appengine/api/taskqueue/dev/LocalTaskQueueCallback.html) that handles Pipeline tasks. The framework provides `com.google.appengine.tools.pipeline.TestingTaskQueueCallback' with our test code for this purpose.
 
 The [GettingStarted Python] version of Pipeline offers an additional feature to facilitate testing: the ability to run Pipelines in _testing mode_. This feature is not yet available in this first version of the Java framework, but will be coming soon. In testing mode, the behavior of `futureCall()` and `startNewPipeline()` will be changed so that instead of building job graphs these methods will synchronously invoke the target jobs. This will allow developers to test the logic of their code independently of the asynchrony inherent in the Pipeline framework.
