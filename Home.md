@@ -8,16 +8,15 @@ There are implementations is both Python and Java.
 # Getting started
 * Read the Getting Started guides for Python and Java to learn about the Pipeline API
 * Take a look at the [Python](https://github.com/GoogleCloudPlatform/appengine-pipelines/tree/master/java/example/src/com/google/appengine/tools/pipeline/demo) or [Java](https://github.com/GoogleCloudPlatform/appengine-pipelines/tree/master/java/example/src/com/google/appengine/tools/pipeline/demo) examples 
-* Look at example common Pipelines that are reusable
+
 # Screenshots
-The Pipeline library includes a UI for debugging, including:
+The Pipeline library includes a UI for debugging, which shows:
+* Status of the pipeline
+* Values of all parameters and returned values
+* Spawned children
+* Status message and links to consoles
 
-Status of the pipeline
-Values of all parameters and returned values
-Spawned children
-Status message and links to consoles
-
-Here is an example of a pipeline in-flight with example console:
+Here is an example of a running pipeline with example console:
 
 ![Status console](http://appengine-pipeline.googlecode.com/svn/images/status_links.png)
 
