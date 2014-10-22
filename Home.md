@@ -7,9 +7,7 @@ There are implementations is both Python and Java.
 
 # Getting started
 * Read the Getting Started guides for Python and Java to learn about the Pipeline API
-* Read the javadoc
-* Look at the Python Demo and Demo code and the Java Demo and Demo code, which lets you explore the debugging console
-* Check out the library and include it in your project
+* Take a look at the [Python](https://github.com/GoogleCloudPlatform/appengine-pipelines/tree/master/java/example/src/com/google/appengine/tools/pipeline/demo) or [Java](https://github.com/GoogleCloudPlatform/appengine-pipelines/tree/master/java/example/src/com/google/appengine/tools/pipeline/demo) examples 
 * Look at example common Pipelines that are reusable
 # Screenshots
 The Pipeline library includes a UI for debugging, including:
