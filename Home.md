@@ -6,7 +6,7 @@ This is opensource and community supported. Please join the [mailing list](http:
 There are implementations is both Python and Java.
 
 # Getting started
-* Read the Getting Started guides for Python and Java to learn about the Pipeline API
+* Read the Getting Started guides for [Python](https://github.com/GoogleCloudPlatform/appengine-pipelines/wiki/Python) and [Java](https://github.com/GoogleCloudPlatform/appengine-pipelines/wiki/Java) to learn about the Pipeline API
 * Take a look at the [Python](https://github.com/GoogleCloudPlatform/appengine-pipelines/tree/master/python/demo) or [Java](https://github.com/GoogleCloudPlatform/appengine-pipelines/tree/master/java/example/src/com/google/appengine/tools/pipeline/demo) examples 
 
 # Screenshots
