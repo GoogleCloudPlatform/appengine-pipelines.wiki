@@ -26,7 +26,7 @@ api_version: 1
 
 handlers:
 - url: /_ah/pipeline(/.*)?
-  script: pipeline/handlers.py
+  script: pipeline.handlers._APP
 # Your handlers follow
 ```
 
