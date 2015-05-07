@@ -2,10 +2,10 @@
 The Google App Engine Pipeline API connects together complex, time-consuming workflows (including human tasks). The goals are flexibility, workflow reuse, and testability. A primary use-case of the API is connecting together various App Engine MapReduces into a computational pipeline.
 
 # Status
-This is opensource and community supported. Please join the [mailing list](http://groups.google.com/group/app-engine-pipeline-api) to ask questions. 
-There are implementations is both Python and Java.
+This project is open source and community-supported. Please join the [mailing list](http://groups.google.com/group/app-engine-pipeline-api) to ask questions. 
+There are implementations in both Python and Java.
 
-# Getting started
+# Getting Started
 * Read the Getting Started guides for [Python](https://github.com/GoogleCloudPlatform/appengine-pipelines/wiki/Python) and [Java](https://github.com/GoogleCloudPlatform/appengine-pipelines/wiki/Java) to learn about the Pipeline API
 * Take a look at the [Python](https://github.com/GoogleCloudPlatform/appengine-pipelines/tree/master/python/demo) or [Java](https://github.com/GoogleCloudPlatform/appengine-pipelines/tree/master/java/example/src/com/google/appengine/tools/pipeline/demo) examples 
 
