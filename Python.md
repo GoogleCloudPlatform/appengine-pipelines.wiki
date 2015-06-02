@@ -322,3 +322,9 @@ stage.start(queue_name='pipelinequeue')
 ```
 
 Once all the tasks processing word counts complete, each argument to _Sum_ will be ready. In other words, the barriers to _Sum_'s execution will be gone. _Sum_ will then execute and the result will be yielded by _MySearchEnginePipeline_.
+
+## Tutorial
+
+A series of articles explaining the Python Pipeline API in tutorial fashion.
+
+http://sookocheff.com/series/pipelines-api/
