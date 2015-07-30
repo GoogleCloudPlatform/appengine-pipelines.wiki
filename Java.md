@@ -132,7 +132,7 @@ The method `immediate()` being invoked above is simply syntactic sugar. `immedia
 ##Job Graphs
 The framework allows a user to express arrangements of multiple jobs in which the output of one job becomes an input of one or more jobs. These arrangements can best be described as a type of directed graph in which a directed edge from job A to one of the input slots in job B indicates that the output of A should be directed to the input slot of B. For example, suppose we wanted to use `DiffJob` and `MultJob` to build a job which takes three integers inputs, `x, y, z`, and performs the following calculation `[ (x - y) * (x - z) ] - 2`. That calculation may be expressed as the following job graph. (Graph reads from right to left.)
 
-![](https://appengine-pipeline.googlecode.com/svn/images/jobgraph1.png)
+![Job Graph](https://cloud.githubusercontent.com/assets/4756752/8997858/432a1872-36db-11e5-8bf6-516dc17bceb3.png)
 
 ##Generator Jobs
 In the Pipeline framework the way in which a developer describes a job graph is by writing a parent job that generates it as part of the parent job's `run()` method. Below is a generator job called `ComplexJob` that generates the graph above.
@@ -153,7 +153,7 @@ class ComplexJob extends Job3<Integer, Integer, Integer, Integer> {
 ```
 The following diagram illustrates the Pipeline that includes `ComplexJob` and the child graph it generates.
 
-![](https://appengine-pipeline.googlecode.com/svn/images/complexjob.png)
+![Complex Job](https://cloud.githubusercontent.com/assets/4756752/8997861/432d0618-36db-11e5-829e-c0d3febdcbea.png)
 
 The diagram indicates that when `ComplexJob` runs, it generates a child graph and provides immediate input to some of the input slots of some of the jobs. The `return` statement in `ComplexJob's` `run` method specifies that the final output for `ComplexJob` is `u`, the final output from the instance of `DiffJob` shown on the left side of the diagram. 
 
@@ -270,7 +270,7 @@ class PromptJob extends Job2<Integer, Integer, String> {
   }
 }
 ```
-![](https://appengine-pipeline.googlecode.com/svn/images/externalagentjob.png)
+![External agent](https://cloud.githubusercontent.com/assets/4756752/8997860/432c801c-36db-11e5-941b-c0f6f712a44f.png)
 ##Serialization
 Both jobs and job arguments are persisted to the App Engine datastore using Java serialization. This means that values can be any serializable Java data type. 
 
