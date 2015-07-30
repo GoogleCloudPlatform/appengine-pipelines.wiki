@@ -21,8 +21,8 @@ The Pipeline library includes a UI for debugging, which shows:
 
 Here is an example of a running pipeline with example console:
 
-![Status console](http://appengine-pipeline.googlecode.com/svn/images/status_links.png)
+![Status console](https://cloud.githubusercontent.com/assets/4756752/8997901/9f02f72c-36db-11e5-825e-6f8166dd319f.png)
 
 A Pipeline where all elements have completed
 
-![Completed job](http://appengine-pipeline.googlecode.com/svn/images/all_complete.png)
+![Completed job](https://cloud.githubusercontent.com/assets/4756752/8997859/432ba6ba-36db-11e5-8cf1-afb6351fc9dd.png)
