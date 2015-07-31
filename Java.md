@@ -184,6 +184,8 @@ Pipelines supports error handling via exceptions! See the [ErrorHandling] page a
 
 However the idea is that you can add a method called the handleException() to your job class and any exceptions generated matching the type declared as the parameter to the handleEception method that were thrown in the run() method or any sub Job's run method that it invoked will be caught there. 
 
+![Error handling](https://cloud.githubusercontent.com/assets/4756752/8997904/af58414a-36db-11e5-9409-658617e4e317.png)
+
 This method works just like a Java Catch block, where the run method is the corresponding try block. 
 
 
