@@ -106,7 +106,7 @@ By convention we use `java.lang.Void` for jobs that don't have a return value. T
 In case the user needs to write a job class that takes more arguments
 than the greatest `n` such that the framework provides a `Jobn` class (as of this writing `n=6`) the user may write a job class that directly subclasses `Job<T>`. `Job<T>` does not declare an abstract `run()` method and so the user is free to implement a `run()` method in his job class that takes as many arguments as he wishes. In this case though the user will forfeit some of the type-safety offered by the framework.
 
-##First Examples
+## First Examples
 In order to succinctly illustrate the concepts of the framework our examples will use trivial jobs that do simple arithmetic. 
 
 Below are two examples of immediate jobs that take two integers and compute their difference and product respectively.
