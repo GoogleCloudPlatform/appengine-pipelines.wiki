@@ -65,16 +65,16 @@ Add a servlet mapping to your web.xml file:
 </servlet-mapping>
 ```
 
-##Jobs
+## Jobs
 A *job* is a Java class that extends `com.google.appengine.tools.pipeline.Job` and implements a method named `run()`. Jobs are written by the user and run asynchronously by the framework. (In this document the _user_ refers to the developer of an App Engine application who is using the Pipeline framework.)
 
-##Job Phases
+## Job Phases
 A job has two phases, the *run* phase, in which it's `run()` method is invoked, and the *finalize* phase, in which the job's final output is submitted to the framework. A job's final output may not be known at the end of its `run()` method. During the `run()` method a job may spawn one or more *child jobs* that will run asynchronously and the parent job may specify its final output to be the final output of one of its child jobs. We call such a job a *generator job*.
 
-##Values
+## Values
 `com.google.appengine.tools.pipeline.Value` is an interface that represents input to and output from a job. There are two types of values, *`ImmediateValues`* and *`FutureValues`*. An `ImmediateValue` is a value that is known now, whereas a `FutureValue` represents an empty slot that will be filled in the future when some job finalizes.
 
-##Job Signatures
+## Job Signatures
 A job is characterized by the signature of its run method. A 
 `<T, T1, …, Tn>-job` is a job whose final output is of type `T` and that takes as input n arguments of types `T1` through `Tn`.  The job's `run()` method will take these same argument types but will return a `Value<T>`. For example a `<T, T1, T2>-job` is a job whose `run()` method has the signature
 ```java
@@ -82,7 +82,7 @@ Value<T> run(T1 arg1, T2 arg2);
 ```
 Recall that the final output of a job is not necessarily known when `run()` returns. That is why `run()` returns a `Value<T>` instead of a `T`. If `run()` returns an `ImmediateValue<T>` then the job is called an *immediate job* and in this case the final output of the job is known by the time `run()` returns. But `run()` may return a `FutureValue<T>` which is only an empty slot to be filled when some child job finalizes.
 
-##Generic Parameters
+## Generic Parameters
 The `Job<T>` class is parametrized by the output type `T`.  The framework also includes several subclasses of `Job` named `Job0`, `Job1`, `Job2`, etc that users should use as a superclass for their jobs instead of using `Job` directly. The `Jobn` class represents a job that takes n arguments. `Jobn` declares an abstract `run` method that must be overridden and implemented in the user’s job class.  For example here are `Job0`, `Job1` and `Job2`:
 
 ```java
@@ -129,12 +129,12 @@ class MultJob extends Job2<Integer, Integer, Integer> {
 
 The method `immediate()` being invoked above is simply syntactic sugar. `immediate(x)` is equivalent to `new ImmediateValue(x)`.
 
-##Job Graphs
+## Job Graphs
 The framework allows a user to express arrangements of multiple jobs in which the output of one job becomes an input of one or more jobs. These arrangements can best be described as a type of directed graph in which a directed edge from job A to one of the input slots in job B indicates that the output of A should be directed to the input slot of B. For example, suppose we wanted to use `DiffJob` and `MultJob` to build a job which takes three integers inputs, `x, y, z`, and performs the following calculation `[ (x - y) * (x - z) ] - 2`. That calculation may be expressed as the following job graph. (Graph reads from right to left.)
 
 ![Job Graph](https://cloud.githubusercontent.com/assets/4756752/8997858/432a1872-36db-11e5-8bf6-516dc17bceb3.png)
 
-##Generator Jobs
+## Generator Jobs
 In the Pipeline framework the way in which a developer describes a job graph is by writing a parent job that generates it as part of the parent job's `run()` method. Below is a generator job called `ComplexJob` that generates the graph above.
 
 ```java
@@ -165,10 +165,10 @@ Because `DiffJob` is an immediate job, it is finalized immediately after it is r
 
 At this point `ComplexJob` can finalize because its finalize slot has been filled by `u`. Finally the framework has access to the output of `ComplexJob` and the Pipeline is complete.
 
-###futureCall
+### futureCall
 The way in which a generator job describes a child job graph is via a series of calls to  `futureCall()`. This is a protected method in the `Job<T>` class that the user invokes in his `run` method. The philosophy behind the syntax is that while describing a child job graph, a user should use a notation that is similar to the notation that he would use if he were simply invoking methods synchronously. In the example above, the syntax is similar to what the user would write if he were to directly invoke `DiffJob` (as if it were a Java method) on x and y, then directly invoke `DiffJob` on x and z, then take the outputs of those two invocations and invoke `MultJob` on them, and finally invoke `DiffJob` again on that output and 2, and then return that output.
 
-###Compile-time Type-checking
+### Compile-time Type-checking
 If the output of job A is to be sent to an input slot in Job B, then the type of the output must match the type of the input slot. The framework offers compile-time type-checking by overloading the `futureCall` method as follows:
 ```java
 protected <T> FutureValue<T> futureCall(Job0<T> jobInstance);
@@ -179,7 +179,7 @@ protected <T, T1, T2> FutureValue<T> futureCall(Job2<T, T1, T2> jobInstance, Val
 ```
 There is a version of `futureCall` corresponding to each of the `Jobn` classes.  Each version of `futureCall` takes a job instance as its first argument. The version of futureCall corresponding to `Jobn` also takes n additional arguments that correspond to the n input parameters of the `run` method of `Jobn`. If a user passes either the wrong number or the wrong types of arguments to `futureCall`, the compiler will complain.
 
-##Error Handling
+## Error Handling
 Pipelines supports error handling via exceptions! See the [ErrorHandling] page as well as the JavaDocs for more information.
 
 However the idea is that you can add a method called the handleException() to your job class and any exceptions generated matching the type declared as the parameter to the handleEception method that were thrown in the run() method or any sub Job's run method that it invoked will be caught there. 
@@ -189,7 +189,7 @@ However the idea is that you can add a method called the handleException() to yo
 This method works just like a Java Catch block, where the run method is the corresponding try block. 
 
 
-##Running Pipelines
+## Running Pipelines
 Here is how the `ComplexJob` Pipeline would be run on the inputs 11, 5 and 7:
 ```java
 PipelineService service = PipelineServiceFactory.newPipelineService();
@@ -203,14 +203,14 @@ if (JobInfo.State.COMPLETED_SUCCESSFULLY  state){
 }
 ```
 
-###`startNewPipeline`
+### `startNewPipeline`
 The `startNewPipeline` method is used to start new Pipelines. Similarly to the `futureCall` method, `startNewPipeline` is overloaded for type safety. There is a version of `startNewPipeline` for each `Jobn` class that takes n arguments after the job instance. There is also a non-type-safe version to handle larger numbers of arguments.
 
 `startNewPipeline` differs from `futureCall` in two ways. First, the arguments to `startNewPipeline` are real values---they don't have to be wrapped in `ImmediateValue`. 
 
 Also the return value from `startNewPipeline` is an opaque String that uniquely identifies the Pipeline, or equivalently, the root job of the Pipeline. In most applications this string will be saved (in the Datastore, or in an HTTP paramater or in a task payload for example) and then used in some later App Engine request in order to retrieve the `JobStatus`.
 
-###Job State
+### Job State
 In addition to `COMPLETED_SUCCESSFULLY` the other job states are `RUNNING`, `STOPPED_BY_REQUEST`, `STOPPED_BY_ERROR`, and `WAITING_TO_RETRY`.
 
 In case the state is `STOPPED_BY_ERROR`, a stack trace can be retrieved via `jobInfo.getError()`.
@@ -218,7 +218,7 @@ In case the state is `STOPPED_BY_ERROR`, a stack trace can be retrieved via `job
 `WAITING_TO_RETRY` indicates that an exception occurred while running the job and the framework will retry sometime in the future. `JobSettings`.
 
 
-###`PipelineService`
+### `PipelineService`
 In addition to `startNewPipeline` and `getJobInfo` the other methods on `PipelineService` are
 ```java
 void stopPipeline(String pipelineHandle);
@@ -227,7 +227,7 @@ void submitPromisedValue(String promiseHandle, Object value);
 ```
 `submitPromisedValue` is used to allow asynchronous, out-of-process agents, such as human users, to fill input slots that jobs are waiting on.
 
-###Promised Values and External Agents
+### Promised Values and External Agents
 A `PromisedValue` represents a value slot that will be filled in when some asynchronous external agent supplies a value. This mechanism allows the framework to call out to other frameworks such as MapReduce and also to wait for input from a human during a Pipeline.
 
 The following Pipeline will obtain three integers from a human, pass them as input to `ComplexJob`, return the answer to the human, ask for one more integer and then multiply the additional integer by the result of `ComplexJob`. Below the code we draw a diagram of this Pipeline.
@@ -273,21 +273,21 @@ class PromptJob extends Job2<Integer, Integer, String> {
 }
 ```
 ![External agent](https://cloud.githubusercontent.com/assets/4756752/8997860/432c801c-36db-11e5-941b-c0f6f712a44f.png)
-##Serialization
+## Serialization
 Both jobs and job arguments are persisted to the App Engine datastore using Java serialization. This means that values can be any serializable Java data type. 
 
 It also means that job instances passed to `futureCall()` may be given state in addition to the job's arguments. For example, values known at the time that `futureCall()` is invoked may be passed to a constructor for the job instead of being passed as `ImmediateValues`.
 
 Finally it is also necessary for users to keep in mind that their job objects _must_ be serializable. Since the parent class `Job` is declared to implement `Serializable`, this is not usually much of a burden. One thing to watch out for is writing `Job` classes as anonymous inner classes. This is a fine technique, but it implies that the outer class must also be serializable.
 
-##Job Settings
+## Job Settings
 The `futureCall()` and `startNewPipeline()` family of methods have a final vararg parameter of type `JobSetting`. For example
 ```java
 <T, T1, T2> FutureValue<T> futureCall(Job2<T, T1, T2> jobInstance, Value<T1> v1, Value<T2> v2, JobSetting... settings);
 ```
 Currently there are two categories of `JobSettings`:
 
-###WaitFor
+### WaitFor
 Sometimes when describing a job graph it is desirable to specify that one job should not run until another has completed, but the second job does not actually depend on the final output of the first job. Of course this problem could be solved by introducing a dummy argument which is never used. But the framework offers a more elegant solution. To specify that `JobB` should wait until `JobA` has finalized, use the following syntax:
 ```java
 class ExampleWaitForJob extends Job0<Void> {
@@ -303,7 +303,7 @@ This tells the framework not to run `JobB` until `JobA` has finalized. In the ab
 new JobSetting.WaitForSetting(a)
 ```
 
-###Retry Settings
+### Retry Settings
 The other category of `JobSetting` the framework has currently is
 settings that allow the user to customize the way a job is retried.
 There are three such settings
@@ -316,7 +316,7 @@ When a job fails it will be retried `MaxAttempts` number of times. After each fa
 backoffSeconds * backoffFactor ^ attemptNumber
 ```
 
-##Testing
+## Testing
 There are several ways users may test code they have written that uses the Java Pipeline framework.
 
 Firstly, like all App Engine code, user's may run their code in the local development app server.
