@@ -1,12 +1,12 @@
-#Getting started with the Google App Engine Pipeline Framework in Java
+# Getting started with the Google App Engine Pipeline Framework in Java
 
 <wiki:toc max_depth="2" />
 
-##Introduction
+## Introduction
 
 Pipeline is a framework for building dynamic, complex workflows on Google App Engine. This a user’s guide for the Java version of Pipeline.
 
-##Add the Pipeline library to your project
+## Add the Pipeline library to your project
 
 ### Using Maven 
 
